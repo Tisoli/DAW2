@@ -4,3 +4,7 @@ __pycache__/
 
 # LibreOffice
 .~lock*
+
+# Zips privados (no subir)
+DWEC/U4/U4_Oblicatorio/Oblicatorio.zip
+DWEC/U4/U4_Oblicatorio/Patrones/Oblicatorio2.zip

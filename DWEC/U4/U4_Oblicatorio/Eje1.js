@@ -9,3 +9,15 @@ function crearContadorAccesos(nombrePagina) {
         reiniciarAccesos() { count = 0; }
     };
 }
+
+const contadorInicio = crearContadorAccesos("Inicio");
+
+contadorInicio.registrarAcceso();
+contadorInicio.registrarAcceso();
+contadorInicio.registrarAcceso();
+
+console.log("Página:", contadorInicio.consultarPagina());
+console.log("Accesos acumulados:", contadorInicio.consultarAccesos());
+
+contadorInicio.reiniciarAccesos();
+console.log("Accesos después de reiniciar:", contadorInicio.consultarAccesos());
