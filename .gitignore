@@ -8,3 +8,6 @@ __pycache__/
 # Zips privados (no subir)
 DWEC/U4/U4_Oblicatorio/Oblicatorio.zip
 DWEC/U4/U4_Oblicatorio/Patrones/Oblicatorio2.zip
+
+# TFG: la version china se queda en local
+TFG/Propuesta_TFG_Bigfatfish_ZH.pdf
