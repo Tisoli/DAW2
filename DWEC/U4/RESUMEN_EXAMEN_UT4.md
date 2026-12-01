@@ -1,21 +1,25 @@
 # UT4 · DWEC 期末考试总结（6 分）
 
 > 依据：你给的考试结构 + 仓库里 U4 的全部练习（`DWEC/U4/`）
-> 考试：6 分 = 3 个「创建并测试对象」题（0.90 + 1.05 + 1.05）+ 3 个知识板块（各 1 分、各 5 题）
+> 考试：6 分 = 3 个「创建并测试对象」题（0.90 + 1.05 + 1.05）+ 3 个理论板块（各 **1 题、1 分**）
+>
+> 「5 preguntas de cada cosa」= 每个理论板块有 5 个**可能问法**（题库），考试从中抽 **1 题**，满分 1 分。
 
 ---
 
 ## 0. 分数结构一览
 
-| 板块 | 分值 | 形式 | 每题 |
-|---|---|---|---|
-| 3 ejercicios de crear y probar objetos | 0.90 + 1.05 + 1.05 = **3.00** | 写 JS 文件并运行 | 0.90 / 1.05 / 1.05 |
-| Características POO | **1.00** | 5 preguntas | 0.20 |
-| Patrones de software | **1.00** | 5 preguntas | 0.20 |
-| Depuración y documentación | **1.00** | 5 preguntas | 0.20 |
-| **合计** | **6.00** | | |
+| 板块 | 分值 | 形式 |
+|---|---|---|
+| 3 ejercicios de crear y probar objetos | 0.90 + 1.05 + 1.05 = **3.00** | 3 个编码题（写 JS 并运行） |
+| Características POO | **1.00** | **1 个理论题，1 分** |
+| Patrones de software | **1.00** | **1 个理论题，1 分** |
+| Depuración y documentación | **1.00** | **1 个理论题，1 分** |
+| **合计** | **6.00** | |
 
-时间建议：3 分的编码题占 55–60% 的时间，三个知识板块一共 15 题，靠关键词得分，别写成小作文。
+**时间建议**：3 分的编码题占 55–60% 的时间；3 个理论题各 1 分，**一题定 1 分，必须写满**：定义 + 怎么实现 + 一个具体例子（最好带一段代码或类名），只写一两句关键词会拿不满。
+
+> 下面每个理论板块列了 5 个可能问法，是题库；**考试只考其中 1 个，1 分**。所以每个都要能独立写成完整答案，不能只记一句话。
 
 ---
 
@@ -285,9 +289,11 @@ class PagoTarjeta extends OperacionPago {
 
 ---
 
-# 板块二（1 分，5 题）：Características de la POO
+# 板块二（1 分，1 题）：Características de la POO
 
-每题 0.2 分。下面 5 题覆盖了这门课全部的考点，答案给西语原句（可直接写）+ 中文解释。
+**1 题 1 分**，从下面 5 个方向里抽一个。答案给西语原句（可直接写上去）+ 中文解释。
+
+答题结构（1 分题的写法）：**定义** → **怎么实现**（JS 的机制）→ **一个例子**（用你代码里的类名最好）。
 
 ## Q1. ¿Qué es el encapsulamiento y cómo se consigue en JavaScript?
 
@@ -338,7 +344,9 @@ class PagoTarjeta extends OperacionPago {
 
 ---
 
-# 板块三（1 分，5 题）：Patrones de software
+# 板块三（1 分，1 题）：Patrones de software
+
+**1 题 1 分**，最可能考 **Singleton**、**Strategy** 或两者对比。答题要「定义 + 结构 + 代码骨架 + 验证方式」。
 
 ## Q1. ¿Qué es un patrón de diseño?
 
@@ -438,7 +446,9 @@ class CalculadoraImporte {
 
 ---
 
-# 板块四（1 分，5 题）：Depuración y documentación
+# 板块四（1 分，1 题）：Depuración y documentación
+
+**1 题 1 分**，最可能考：调试工具与快捷键、错误类型区分、或 JSDoc 写法。答题尽量给表格式答案 + 一段代码。
 
 ## Q1. Herramientas de depuración de VS Code
 
