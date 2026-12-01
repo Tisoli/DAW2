@@ -1,9 +1,7 @@
 # UT4 · DWEC 期末考试总结（6 分）
 
 > 依据：你给的考试结构 + 仓库里 U4 的全部练习（`DWEC/U4/`）
-> 考试：6 分 = 3 个「创建并测试对象」题（0.90 + 1.05 + 1.05）+ 3 个理论板块（各 **1 题、1 分**）
->
-> 「5 preguntas de cada cosa」= 每个理论板块有 5 个**可能问法**（题库），考试从中抽 **1 题**，满分 1 分。
+> 6 分 = **4 个编码题**（0.90 + 1.05 + 1.05 的建对象题，加 **1 个 Patrones 编码题 = 1 分**）+ **1 个理论题**（Características POO，1 分）+ **5 个短答题**（Depuración y documentación，共 1 分）
 
 ---
 
@@ -11,15 +9,13 @@
 
 | 板块 | 分值 | 形式 |
 |---|---|---|
-| 3 ejercicios de crear y probar objetos | 0.90 + 1.05 + 1.05 = **3.00** | 3 个编码题（写 JS 并运行） |
-| Características POO | **1.00** | **1 个理论题，1 分** |
-| Patrones de software | **1.00** | **1 个理论题，1 分** |
-| Depuración y documentación | **1.00** | **1 个理论题，1 分** |
+| 1. 3 ejercicios de crear y probar objetos | 0.90 + 1.05 + 1.05 = **3.00** | 3 个编码题 |
+| 2. Características POO | **1.00** | 1 个理论题（1 分） |
+| 3. Patrones de software | **1.00** | **1 个编码题**（写 Singleton / Strategy） |
+| 4. Depuración y documentación | **1.00** | **5 个短答题**（每题 0.2） |
 | **合计** | **6.00** | |
 
-**时间建议**：3 分的编码题占 55–60% 的时间；3 个理论题各 1 分，**一题定 1 分，必须写满**：定义 + 怎么实现 + 一个具体例子（最好带一段代码或类名），只写一两句关键词会拿不满。
-
-> 下面每个理论板块列了 5 个可能问法，是题库；**考试只考其中 1 个，1 分**。所以每个都要能独立写成完整答案，不能只记一句话。
+**时间建议**：**4 个编码题占 4 分**（2/3 的分数），时间分 60%；理论 1 题写满 5–8 行；最后 5 个短答每题 1–2 行，别空着。
 
 ---
 
@@ -344,18 +340,115 @@ class PagoTarjeta extends OperacionPago {
 
 ---
 
-# 板块三（1 分，1 题）：Patrones de software
+# 板块三（1 分，1 个编码题）：Patrones de software
 
-**1 题 1 分**，最可能考 **Singleton**、**Strategy** 或两者对比。答题要「定义 + 结构 + 代码骨架 + 验证方式」。
+**这一题也是写代码**，1 分。和板块一同样套路：写类 → 写测试 → 控制台输出。题目会点名机制（Singleton 或 Strategy）并说 «Comprueba su funcionamiento»。
 
-## Q1. ¿Qué es un patrón de diseño?
+## 3.1 题目长什么样
+
+| 变体 | 典型问法 | 要交的东西 |
+|---|---|---|
+| Singleton | «Desarrolla un gestor … usando el patrón **Singleton** … Comprueba su funcionamiento mediante dos llamadas al constructor» | 一个类 + 两次 `new` + `a === b` 的验证 |
+| Strategy | «… usando el patrón **Strategy** … cambia el criterio durante la ejecución» | 策略基类 + ≥2 个策略 + 上下文 + 换策略的演示 |
+| 组合 | 单例管理配置 + 策略算折扣 | 两套都要，各自有测试 |
+
+## 3.2 Singleton 标准实现（背这一段）
+
+```js
+class GestorConfiguracion {
+    static #instancia = null;          // ① 静态私有字段，保存唯一实例
+
+    #idioma = "español";
+    #tema = "claro";
+
+    constructor() {
+        if (GestorConfiguracion.#instancia !== null) {
+            return GestorConfiguracion.#instancia;   // ② 构造器守卫
+        }
+        GestorConfiguracion.#instancia = this;
+    }
+
+    static obtenerInstancia() {        // ③ 静态入口
+        if (GestorConfiguracion.#instancia === null) {
+            new GestorConfiguracion();
+        }
+        return GestorConfiguracion.#instancia;
+    }
+
+    consultarIdioma() { return this.#idioma; }
+    modificarIdioma(idioma) { this.#idioma = idioma; }
+}
+
+const a = new GestorConfiguracion();
+const b = new GestorConfiguracion();
+a.modificarIdioma("inglés");
+console.log(b.consultarIdioma());                            // inglés → 同一对象
+console.log("¿Mismo objeto?", a === b);                      // true
+console.log("¿Mismo objeto?", GestorConfiguracion.obtenerInstancia() === a); // true
+```
+
+**评分点**：`static #instancia` ✓ / 构造器有守卫 `return` ✓ / 静态入口返回同一实例 ✓ / 演示里有 `===` 验证 ✓
+
+## 3.3 Strategy 标准实现（背这一段）
+
+```js
+class EstrategiaDescuento {                    // ① 抽象策略
+    calcularDescuento(importe) {
+        throw new Error("Debe implementarse en la subclase");
+    }
+}
+
+class DescuentoHabitual extends EstrategiaDescuento {
+    calcularDescuento(importe) { return importe * 0.05; }
+}
+
+class DescuentoPremium extends EstrategiaDescuento {
+    calcularDescuento(importe) { return importe * 0.15; }
+}
+
+class CalculadoraImporte {                     // ② 上下文
+    #estrategia;
+
+    constructor(estrategia) {
+        this.cambiarEstrategia(estrategia);
+    }
+
+    cambiarEstrategia(estrategia) {            // ③ 运行期换算法，不新建上下文
+        this.#estrategia = estrategia;
+    }
+
+    calcularImporteFinal(importe) {            // ④ 委托给策略
+        return importe - this.#estrategia.calcularDescuento(importe);
+    }
+}
+
+const calc = new CalculadoraImporte(new DescuentoHabitual());   // 只用这一个对象
+console.log("Habitual:", calc.calcularImporteFinal(200));       // 190
+calc.cambiarEstrategia(new DescuentoPremium());
+console.log("Premium:", calc.calcularImporteFinal(200));        // 170
+```
+
+**评分点**：抽象策略 + ≥2 个具体策略 ✓ / 上下文用私有字段持有策略 ✓ / 有 `cambiarEstrategia()` ✓ / 演示用**同一个** `calc` 换策略、结果不同 ✓
+
+## 3.4 交卷检查（编码题通用）
+
+1. 类名、方法名按题目给的（`GestorConfiguracion`、`calcularImporteFinal`、`cambiarEstrategia`…）；
+2. Singleton 一定要有 `a === b` 的验证行；
+3. Strategy 一定要有"同一个上下文对象换策略"；
+4. `console.log` 输出要能看出差别（比如 190 → 170）；
+5. 题目没要求就别加 `instanceof` 校验、别写一堆 `throw` 测试；
+6. `node xxx.js` 能跑通，无报错。
+
+## 概念速答（如果题目顺带要求解释）
+
+### Q1. ¿Qué es un patrón de diseño?
 
 **西语答案**
 > Un patrón de diseño es una solución general y reutilizable para un problema que aparece repetidamente en el diseño de software. No es código concreto, sino una plantilla de estructura y colaboración entre objetos.
 
 **中文**：设计模式 = 反复出现的问题的通用解法，是结构模板不是代码。
 
-## Q2. Patrón Singleton
+### Q2. Patrón Singleton
 
 **问题**：一个类只能有一个实例，全局访问。
 **西语答案**
@@ -385,7 +478,7 @@ class GestorConfiguracion {
 **用途**：配置、日志、通知管理器、数据库连接。
 **风险**：全局状态、难测试、隐式依赖。
 
-## Q3. Patrón Strategy
+### Q3. Patrón Strategy
 
 **问题**：同一件事有多种算法，要能运行时切换，且新增算法不改调用方。
 **西语答案**
@@ -423,7 +516,7 @@ class CalculadoraImporte {
 
 **用途**：折扣、排序、压缩、支付方式、验证规则。
 
-## Q4. Singleton 与 Strategy：区别与选择
+### Q4. Singleton 与 Strategy：区别与选择
 
 | | Singleton | Strategy |
 |---|---|---|
@@ -434,7 +527,7 @@ class CalculadoraImporte {
 
 **西语一句话**：«Singleton resuelve *cuántas instancias*, Strategy resuelve *qué algoritmo*.»
 
-## Q5. Relación con los principios de la POO
+### Q5. Relación con los principios de la POO
 
 **西语答案**
 > Los patrones se apoyan en la POO: **encapsulan** lo que varía, usan **composición** en lugar de herencia cuando conviene, y respetan el **principio abierto-cerrado** (abierto a extensión, cerrado a modificación): en Strategy se añade una estrategia nueva sin tocar el contexto.
@@ -446,9 +539,17 @@ class CalculadoraImporte {
 
 ---
 
-# 板块四（1 分，1 题）：Depuración y documentación
+# 板块四（1 分，5 个短答题）：Depuración y documentación
 
-**1 题 1 分**，最可能考：调试工具与快捷键、错误类型区分、或 JSDoc 写法。答题尽量给表格式答案 + 一段代码。
+**5 题共 1 分，每题 0.2**。都是短答/填空式，答对关键词就有分，不用写长段落。
+
+| 题 | 可能问法 | 分值 |
+|---|---|---|
+| 1 | VS Code 的调试工具与快捷键 | 0.2 |
+| 2 | 错误类型（sintaxis / lógica / ejecución）与如何定位 | 0.2 |
+| 3 | `console.*` / `try-catch-finally` / `throw` / `debugger` | 0.2 |
+| 4 | 文档：注释 / JSDoc / README | 0.2 |
+| 5 | 解释某个 bug 的成因，或写 bug 报告 | 0.2 |
 
 ## Q1. Herramientas de depuración de VS Code
 
@@ -600,6 +701,37 @@ m(...args) { if (args.length === 1) ... }
 | `TypeError: x is not a function` | 名字拼错或不是函数 | 检查方法名 |
 | `this` 是 `undefined` | 方法被解构出来单独调用 | 用箭头函数或 `bind` |
 
+## Singleton / Strategy 骨架（编码题速查）
+
+```js
+// Singleton：一个实例 + 构造器守卫 + 静态入口
+class Gestor {
+    static #instancia = null;
+    constructor() {
+        if (Gestor.#instancia !== null) return Gestor.#instancia;
+        Gestor.#instancia = this;
+    }
+    static obtenerInstancia() {
+        if (Gestor.#instancia === null) new Gestor();
+        return Gestor.#instancia;
+    }
+}
+
+// Strategy：抽象策略 + 具体策略 + 上下文（换策略不换上下文）
+class Estrategia {
+    aplicar(x) { throw new Error("Debe implementarse en la subclase"); }
+}
+class EstrategiaA extends Estrategia {
+    aplicar(x) { return x * 0.05; }
+}
+class Contexto {
+    #estrategia;
+    constructor(estrategia) { this.cambiarEstrategia(estrategia); }
+    cambiarEstrategia(estrategia) { this.#estrategia = estrategia; }
+    ejecutar(x) { return this.#estrategia.aplicar(x); }
+}
+```
+
 ## 调试快捷键
 
 `F9` 断点 · `F5` 开始/继续 · `F10` 跳过 · `F11` 进入 · `Mayús+F11` 跳出 · `Mayús+F5` 停止 · `Ctrl+Shift+Y` 调试控制台
@@ -616,28 +748,28 @@ m(...args) { if (args.length === 1) ... }
 5. 用 `arguments` 写 `saludar()`：1 个参数返回名字，2 个参数返回 `"Hola, X Y"`，其他抛错。
 6. 用 `...rest` 写 `sumar()`，无参数返回 0。
 
-**B. POO（5 题）**
+**B. POO（1 题 1 分，练这 5 个问法）**
 7. 封装的定义 + JS 三种实现。
 8. `extends` 与 `Object.create` 的区别。
 9. 多态三种形式各举一例（用你自己的文件）。
 10. 怎么模拟抽象类？两个手段。
 11. `instanceof` 与 `hasOwnProperty` 分别判断什么？
 
-**C. Patrones（5 题）**
-12. 什么是 patrón de diseño？
-13. Singleton 三个要素（静态字段、构造器守卫、静态入口）。
-14. Strategy 里"contexto"和"estrategia"各负责什么？
-15. 为什么 Strategy 符合开闭原则？
-16. Singleton 的缺点。
+**C. Patrones（编码题，1 分）**
+12. 写 `GestorConfiguracion` 单例（idioma/tema），验证两次 `new` 是同一对象。
+13. 写 `CalculadoraImporte` + 3 个折扣策略，用同一个对象换策略。
+14. 写 `CatalogoProductos` + 4 个排序策略（名称 / 价格升降 / 评分降序）。
+15. 组合题：单例管理"当前货币"，策略负责换算。
+16. 30 行内默写出 Singleton 的构造器守卫。
 
-**D. 调试与文档（4 题）**
+**D. 调试与文档（5 题 × 0.2）**
 17. `F10` 和 `F11` 的区别。
 18. `carrito.js` 为什么输出 60 而不是 275？
 19. `try/catch/finally` 各自什么时候执行？
 20. JSDoc 写一个带 `@param`/`@returns`/`@throws` 的注释。
 
 **答案关键词**
-1. `this.nombre`；2. `#saldo`、`if (cantidad > this.#saldo) throw`；3. `super()` + 同名方法；4. `Object.create(empleado)`；5. `arguments.length`；6. `args.length === 0 ? 0 : reduce`；7. 隐藏状态 + 闭包/`#`/getter；8. 前者是类语法、后者直接指定原型对象；9. 重写/鸭子类型/模拟重载；10. 基类抛错 + `new.target`；11. 原型链 vs 自有属性；12. 可复用的问题解法；13. `static #instancia`、构造函数 `return` 已有实例、`static obtenerInstancia()`；14. 上下文持有并委托，策略实现算法；15. 加策略不改上下文；16. 全局状态、难测试；17. 跳过函数 / 进入函数；18. `total = importe` 覆盖累计值；19. catch 出错时、finally 总是；20. `@param {number}`、`@returns {number}`、`@throws {Error}`。
+1. `this.nombre`；2. `#saldo`、`if (cantidad > this.#saldo) throw`；3. `super()` + 同名方法；4. `Object.create(empleado)`；5. `arguments.length`；6. `args.length === 0 ? 0 : reduce`；7. 隐藏状态 + 闭包/`#`/getter；8. 前者是类语法、后者直接指定原型对象；9. 重写/鸭子类型/模拟重载；10. 基类抛错 + `new.target`；11. 原型链 vs 自有属性；12–14. 照 3.2 / 3.3 的模板写；15. 单例里注入策略；16. `static #instancia` + 守卫 `return` + `static obtenerInstancia()`；17. 跳过函数 / 进入函数；18. `total = importe` 覆盖累计值；19. catch 出错时、finally 总是；20. `@param {number}`、`@returns {number}`、`@throws {Error}`。
 
 ---
 
