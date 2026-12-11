@@ -3,7 +3,7 @@
 **Tarjeta digital interactiva para felicitar las fiestas a la comunidad educativa.**
 Proyecto del módulo de Diseño de Interfaces Web (2º DAW), curso 2026/2027.
 
-- **Autoría:** `SihaoLi` y `Luis Daniel Navarro Hernández`
+- **Autoría:** `SihaoLi`
 - **Centro:** IES Enrique Tierno Galván · Madrid
 - **Tecnologías:** HTML5, CSS3 y un archivo pequeño de JavaScript opcional.
 - **Recursos externos:** un vídeo y una grabación musical de dominio público (CC0 y USAF Band). El resto (SVG, iconos y código) es propio.
@@ -241,7 +241,7 @@ Arrastra la carpeta `TarjetaNavidad/` a <https://app.netlify.com/drop>.
 
 ## 9. Antes de entregar
 
-- [x] Nombres actualizados a **SihaoLi** y **Luis Daniel Navarro Hernández** en `index.html` y en este README.
+- [x] Nombres actualizados a **SihaoLi** en `index.html` y en este README.
 - [ ] Revisar la ortografía del mensaje.
 - [ ] Probar en un móvil real.
 - [ ] Publicar y añadir el enlace en la entrega.
