@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Feliz Navidad · IES Enrique Tierno Galván</title>
+    <meta name="description"
+        content="Felicitación navideña del IES Enrique Tierno Galván (Madrid): una tarjeta que se abre con un clic, con nieve y un mensaje para toda la comunidad educativa.">
+    <meta name="author" content="SihaoLi y Luis Daniel Navarro Hernández · 2º DAW">
+    <meta name="theme-color" content="#050a15">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/tarjeta.css">
+</head>
+
+<body>
+    <a class="saltar" href="#tarjeta">Saltar a la tarjeta</a>
+
+    <div class="fondo" aria-hidden="true">
+        <video class="fondo__video" autoplay muted loop playsinline poster="assets/fondo-nieve.jpg">
+            <source src="assets/fondo-nieve.webm" type="video/webm">
+        </video>
+    </div>
+
+    <header class="marca">
+        <div>
+            <p class="marca__nombre">IES Enrique Tierno Galván</p>
+            <p class="marca__sub">Madrid · Curso 2026/2027</p>
+        </div>
+
+        <button class="musica" type="button" data-musica aria-pressed="false" aria-label="Activar la música">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" fill="currentColor" />
+                <path d="M9 17.5V5l10-2v12.5" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linejoin="round" />
+                <path d="M19 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" fill="currentColor" />
+            </svg>
+            <span class="musica__texto">Música</span>
+        </button>
+    </header>
+
+    <main class="principal" id="tarjeta" tabindex="-1">
+        <input class="control" type="checkbox" id="abrir" aria-label="Abrir o cerrar la tarjeta">
+
+        <section class="tarjeta" aria-labelledby="titulo-tarjeta">
+            <div class="tarjeta__interior">
+                <article class="cara cara--frente">
+                    <p class="frente__sello">Felicitación de Navidad</p>
+                    <svg class="frente__estrella" viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M32 4c2 16 12 26 28 28-16 2-26 12-28 28-2-16-12-26-28-28C20 30 30 20 32 4Z"
+                            fill="currentColor" />
+                    </svg>
+                    <h1 class="titulo" id="titulo-tarjeta">
+                        <span class="titulo__feliz">Feliz</span>
+                        <span class="titulo__navidad">Navidad</span>
+                    </h1>
+                    <p class="frente__anio">2026</p>
+                    <label class="boton" for="abrir">Abrir la tarjeta</label>
+                    <p class="frente__pie">IES Enrique Tierno Galván · Madrid</p>
+                    <label class="toque" for="abrir" aria-label="Abrir la tarjeta"></label>
+                </article>
+
+                <article class="cara cara--dorso">
+                    <h2 class="dorso__titulo">Gracias por hacer del Tierno un hogar</h2>
+
+                    <div class="dorso__cuerpo">
+                        <div class="dorso__textos">
+                            <p class="dorso__texto">Para toda la comunidad educativa. Que la luz de estas fiestas
+                                ilumine cada aula, cada pasillo y cada proyecto que compartimos. Gracias por otro año
+                                de esfuerzo, risas y aprendizajes.</p>
+                            <p class="dorso__texto">Que el 2027 os traiga salud, tiempo para los vuestros y muchas
+                                ganas de seguir aprendiendo juntos.</p>
+                            <p class="firma">Con cariño,<br><strong>SihaoLi y Luis Daniel Navarro Hernández</strong><br>2º DAW ·
+                                IES Enrique Tierno Galván</p>
+                        </div>
+
+                        <div class="enlaces">
+                        <a class="enlace" href="https://site.educa.madrid.org/ies.tiernogalvan.madrid/"
+                            target="_blank" rel="noopener noreferrer">
+                            <svg class="enlace__icono" viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" />
+                                <path d="M3.5 12h17M12 3.5c2.5 2.4 3.8 5.3 3.8 8.5S14.5 18.1 12 20.5c-2.5-2.4-3.8-5.3-3.8-8.5S9.5 5.9 12 3.5Z"
+                                    fill="none" stroke="currentColor" stroke-width="1.4" />
+                            </svg>
+                            <span class="enlace__texto">Web del instituto</span>
+                            <span class="enlace__flecha" aria-hidden="true">↗</span>
+                        </a>
+
+                        <a class="enlace" href="https://github.com/Tisoli/DAW2/tree/main/Interfaces/TarjetaNavidad"
+                            target="_blank" rel="noopener noreferrer">
+                            <svg class="enlace__icono" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m9 8-4 4 4 4M15 8l4 4-4 4M13 5l-2 14" fill="none"
+                                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <span class="enlace__texto">GitHub del proyecto</span>
+                            <span class="enlace__flecha" aria-hidden="true">↗</span>
+                        </a>
+                        </div>
+                    </div>
+
+                    <label class="volver" for="abrir">Volver a la portada</label>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="creditos">
+        <p>Diseño y código: <strong>SihaoLi y Luis Daniel Navarro Hernández</strong> · 2º DAW</p>
+        <p>IES Enrique Tierno Galván · Fondo y música: dominio público</p>
+        <p class="creditos__enlace">
+            <a data-correo
+                href="mailto:?subject=Feliz%20Navidad%20%C2%B7%20IES%20Enrique%20Tierno%20Galv%C3%A1n&amp;body=%C2%A1Feliz%20Navidad%20de%20parte%20del%20IES%20Enrique%20Tierno%20Galv%C3%A1n!%20Abre%20nuestra%20felicitaci%C3%B3n.">Enviar
+                por correo</a>
+        </p>
+    </footer>
+
+    <audio class="audio" data-audio loop preload="metadata" src="assets/musica-navidad.mp3"></audio>
+    <script src="js/tarjeta.js" defer></script>
+</body>
+
+</html>
