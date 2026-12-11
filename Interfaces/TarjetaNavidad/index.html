@@ -1,33 +1,47 @@
 <!DOCTYPE html>
+<!-- 中文：页面语言设为西班牙语 / Español: Idioma de la página en español -->
 <html lang="es">
 
 <head>
     <meta charset="utf-8">
+    <!-- 中文：响应式视口 / Español: Viewport responsive -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Feliz Navidad · IES Enrique Tierno Galván</title>
+    <!-- 中文：页面描述（SEO/分享）/ Español: Descripción de la página (SEO/compartir) -->
     <meta name="description"
         content="Felicitación navideña del IES Enrique Tierno Galván (Madrid): una tarjeta que se abre con un clic, con nieve y un mensaje para toda la comunidad educativa.">
+    <!-- 中文：作者信息 / Español: Autoría -->
     <meta name="author" content="SihaoLi · 2º DAW">
+    <!-- 中文：移动端浏览器主题色 / Español: Color del tema en navegadores móviles -->
     <meta name="theme-color" content="#050a15">
+    <!-- 中文：网站图标 / Español: Favicon -->
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <!-- 中文：外部样式表 / Español: Hoja de estilos externa -->
     <link rel="stylesheet" href="css/tarjeta.css">
 </head>
 
 <body>
+    <!-- 中文：无障碍“跳到卡片”链接 / Español: Enlace de accesibilidad "Saltar a la tarjeta" -->
     <a class="saltar" href="#tarjeta">Saltar a la tarjeta</a>
 
+    <!-- 中文：背景层（雪花视频 + 海报兜底），aria-hidden 让读屏忽略 -->
+    <!-- Español: Capa de fondo (vídeo de nieve + póster); aria-hidden para lectores de pantalla -->
     <div class="fondo" aria-hidden="true">
         <video class="fondo__video" autoplay muted loop playsinline poster="assets/fondo-nieve.jpg">
             <source src="assets/fondo-nieve.webm" type="video/webm">
         </video>
     </div>
 
+    <!-- 中文：页眉——学校名称 + 音乐按钮 -->
+    <!-- Español: Cabecera: nombre del centro + botón de música -->
     <header class="marca">
         <div>
             <p class="marca__nombre">IES Enrique Tierno Galván</p>
             <p class="marca__sub">Madrid · Curso 2026/2027</p>
         </div>
 
+        <!-- 中文：音乐开关按钮；aria-pressed 表示当前状态 -->
+        <!-- Español: Botón de música; aria-pressed indica el estado actual -->
         <button class="musica" type="button" data-musica aria-pressed="false" aria-label="Activar la música">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" fill="currentColor" />
@@ -39,45 +53,60 @@
         </button>
     </header>
 
+    <!-- 中文：主内容区，id=tarjeta 是跳转锚点和 aria 参照 -->
+    <!-- Español: Contenido principal; id=tarjeta es el ancla de salto y referencia ARIA -->
     <main class="principal" id="tarjeta" tabindex="-1">
+        <!-- 中文：隐藏的复选框，用 CSS :checked 控制卡片开合（无需 JS） -->
+        <!-- Español: Checkbox oculto; CSS :checked controla abrir/cerrar (sin JS) -->
         <input class="control" type="checkbox" id="abrir" aria-label="Abrir o cerrar la tarjeta">
 
         <section class="tarjeta" aria-labelledby="titulo-tarjeta">
             <div class="tarjeta__interior">
+                <!-- 中文：卡片正面 / Español: Cara frontal de la tarjeta -->
                 <article class="cara cara--frente">
                     <p class="frente__sello">Felicitación de Navidad</p>
+                    <!-- 中文：装饰性星星图标（读屏忽略）/ Español: Estrella decorativa (ignorada por lectores) -->
                     <svg class="frente__estrella" viewBox="0 0 64 64" aria-hidden="true">
                         <path d="M32 4c2 16 12 26 28 28-16 2-26 12-28 28-2-16-12-26-28-28C20 30 30 20 32 4Z"
                             fill="currentColor" />
                     </svg>
+                    <!-- 中文：主标题（Feliz Navidad）/ Español: Título principal (Feliz Navidad) -->
                     <h1 class="titulo" id="titulo-tarjeta">
                         <span class="titulo__feliz">Feliz</span>
                         <span class="titulo__navidad">Navidad</span>
                     </h1>
                     <p class="frente__anio">2026</p>
+                    <!-- 中文：“打开”按钮（label 绑定复选框）/ Español: Botón "Abrir" (label asociado al checkbox) -->
                     <label class="boton" for="abrir">Abrir la tarjeta</label>
                     <p class="frente__pie">IES Enrique Tierno Galván · Madrid</p>
+                    <!-- 中文：覆盖整面的点击热区，点击任意处开卡 -->
+                    <!-- Español: Zona clicable que cubre toda la cara para abrir con un clic -->
                     <label class="toque" for="abrir" aria-label="Abrir la tarjeta"></label>
                 </article>
 
+                <!-- 中文：卡片背面（内页）/ Español: Dorso de la tarjeta (interior) -->
                 <article class="cara cara--dorso">
                     <h2 class="dorso__titulo">Gracias por hacer del Tierno un hogar</h2>
 
                     <div class="dorso__cuerpo">
                         <div class="dorso__textos">
+                            <!-- 中文：祝福语段落 / Español: Párrafos del mensaje -->
                             <p class="dorso__texto">Para toda la comunidad educativa. Que la luz de estas fiestas
                                 ilumine cada aula, cada pasillo y cada proyecto que compartimos. Gracias por otro año
                                 de esfuerzo, risas y aprendizajes.</p>
                             <p class="dorso__texto">Que el 2027 os traiga salud, tiempo para los vuestros y muchas
                                 ganas de seguir aprendiendo juntos.</p>
-
+                            <!-- 中文：签名 / Español: Firma -->
                             <p class="firma">Con cariño,<br><strong>SihaoLi</strong><br>2º DAW ·
                                 IES Enrique Tierno Galván</p>
                         </div>
 
+                        <!-- 中文：链接组（学校网址 + GitHub 仓库） -->
+                        <!-- Español: Grupo de enlaces (web del centro + repositorio de GitHub) -->
                         <div class="enlaces">
                         <a class="enlace" href="https://site.educa.madrid.org/ies.tiernogalvan.madrid/"
                             target="_blank" rel="noopener noreferrer">
+                            <!-- 中文：地球图标 / Español: Icono de globo terráqueo -->
                             <svg class="enlace__icono" viewBox="0 0 24 24" aria-hidden="true">
                                 <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor"
                                     stroke-width="1.6" />
@@ -90,6 +119,7 @@
 
                         <a class="enlace" href="https://github.com/Tisoli/DAW2/tree/main/Interfaces/TarjetaNavidad"
                             target="_blank" rel="noopener noreferrer">
+                            <!-- 中文：代码图标 / Español: Icono de código -->
                             <svg class="enlace__icono" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="m9 8-4 4 4 4M15 8l4 4-4 4M13 5l-2 14" fill="none"
                                     stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
@@ -101,23 +131,31 @@
                         </div>
                     </div>
 
+                    <!-- 中文：“返回封面”按钮（再次勾选复选框即关闭） -->
+                    <!-- Español: Botón "Volver a la portada" (vuelve a marcar el checkbox para cerrar) -->
                     <label class="volver" for="abrir">Volver a la portada</label>
                 </article>
             </div>
         </section>
     </main>
 
+    <!-- 中文：页脚——版权与“发送邮件”链接 -->
+    <!-- Español: Pie de página: créditos y enlace "Enviar por correo" -->
     <footer class="creditos">
         <p>Diseño y código: <strong>SihaoLi</strong> · 2º DAW</p>
         <p>IES Enrique Tierno Galván · Fondo y música: dominio público</p>
         <p class="creditos__enlace">
+            <!-- 中文：data-correo 由 JS 在发布时补上当前 URL / Español: data-correo lo completa el JS con la URL actual al publicar -->
             <a data-correo
                 href="mailto:?subject=Feliz%20Navidad%20%C2%B7%20IES%20Enrique%20Tierno%20Galv%C3%A1n&amp;body=%C2%A1Feliz%20Navidad%20de%20parte%20del%20IES%20Enrique%20Tierno%20Galv%C3%A1n!%20Abre%20nuestra%20felicitaci%C3%B3n.">Enviar
                 por correo</a>
         </p>
     </footer>
 
+    <!-- 中文：背景音乐（隐藏），data-audio 供 JS 控制 -->
+    <!-- Español: Música de fondo (oculta); data-audio para que el JS la controle -->
     <audio class="audio" data-audio loop preload="metadata" src="assets/musica-navidad.mp3"></audio>
+    <!-- 中文：脚本（defer：DOM 就绪后执行）/ Español: Script (defer: se ejecuta tras el DOM) -->
     <script src="js/tarjeta.js" defer></script>
 </body>
 

@@ -1,22 +1,34 @@
+/* =====================================================================
+   中文：全局重置——统一盒模型，让内边距和边框不撑大元素宽度。
+   Español: Reset global: box-sizing uniforme para que padding y borde
+            no aumenten el ancho del elemento.
+   ===================================================================== */
 *, *::before, *::after {
     box-sizing: border-box;
 }
 
+/* ---------------------------------------------------------------------
+   中文：颜色与字体变量（CSS 自定义属性），全站复用。
+   Español: Variables de color y tipografía (propiedades personalizadas).
+   --------------------------------------------------------------------- */
 :root {
-    --noche: #050a15;
-    --verde: #0f3d2e;
-    --verde-oscuro: #092a20;
-    --oro: #e8c27a;
-    --crema: #f7eeda;
-    --tinta: #20352b;
-    --texto: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-    --display: Georgia, "Times New Roman", serif;
+    --noche: #050a15;        /* 中文：夜色背景 / Español: fondo nocturno */
+    --verde: #0f3d2e;        /* 中文：绿色 / Español: verde */
+    --verde-oscuro: #092a20; /* 中文：深绿 / Español: verde oscuro */
+    --oro: #e8c27a;          /* 中文：金色主色调 / Español: dorado principal */
+    --crema: #f7eeda;        /* 中文：奶油白文字 / Español: crema para texto */
+    --tinta: #20352b;        /* 中文：墨绿色文字 / Español: tinta verde */
+    --texto: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; /* 中文：正文字体 / Español: fuente de texto */
+    --display: Georgia, "Times New Roman", serif; /* 中文：标题衬线字体 / Español: fuente serif para títulos */
 }
 
+/* 中文：平滑滚动 / Español: desplazamiento suave */
 html {
     scroll-behavior: smooth;
 }
 
+/* 中文：页面主体——纵向弹性布局，让页脚贴底。 */
+/* Español: Cuerpo: flex en columna para que el pie quede abajo. */
 body {
     min-height: 100vh;
     margin: 0;
@@ -26,31 +38,39 @@ body {
     color: var(--crema);
     font-family: var(--texto);
     line-height: 1.5;
-    overflow-x: hidden;
+    overflow-x: hidden; /* 中文：禁止横向滚动 / Español: sin scroll horizontal */
 }
 
+/* 中文：段落默认无外边距 / Español: párrafos sin margen por defecto */
 p {
     margin: 0;
 }
 
+/* 中文：链接继承文字颜色 / Español: los enlaces heredan el color del texto */
 a {
     color: inherit;
 }
 
+/* 中文：按钮继承字体 / Español: los botones heredan la fuente */
 button {
     font-family: inherit;
 }
 
+/* 中文：SVG 以块级显示，避免下方留白 / Español: SVG como bloque para quitar hueco inferior */
 svg {
     display: block;
 }
 
+/* 中文：键盘聚焦时的可见轮廓（无障碍） */
+/* Español: Contorno visible al enfocar con teclado (accesibilidad) */
 :focus-visible {
     outline: 2px solid var(--oro);
     outline-offset: 3px;
     border-radius: 6px;
 }
 
+/* 中文：“跳到卡片”无障碍链接，默认藏在屏幕外。 */
+/* Español: Enlace "Saltar a la tarjeta" oculto fuera de pantalla por defecto. */
 .saltar {
     position: absolute;
     top: -4rem;
@@ -65,10 +85,13 @@ svg {
     text-decoration: none;
 }
 
+/* 中文：获得焦点时滑入可见 / Español: al enfocar, entra en pantalla */
 .saltar:focus {
     top: 1rem;
 }
 
+/* 中文：视觉隐藏的复选框（控制卡片开合），仍可被键盘聚焦。 */
+/* Español: Checkbox visualmente oculto (abre/cierra la tarjeta) pero enfocable. */
 .control {
     position: absolute;
     width: 1px;
@@ -79,15 +102,21 @@ svg {
     white-space: nowrap;
 }
 
+/* ---------------------------------------------------------------------
+   中文：背景层——固定全屏，用图片作为兜底（视频加载失败时可见）。
+   Español: Capa de fondo fija a pantalla completa; la imagen es el respaldo.
+   --------------------------------------------------------------------- */
 .fondo {
     position: fixed;
     inset: 0;
     z-index: 0;
     overflow: hidden;
-    pointer-events: none;
+    pointer-events: none; /* 中文：不拦截鼠标 / Español: no captura el ratón */
     background: url("../assets/fondo-nieve.jpg") center 45% / cover no-repeat;
 }
 
+/* 中文：背景上的暗色渐变遮罩，提高文字可读性。 */
+/* Español: Degradado oscuro sobre el fondo para mejorar la legibilidad. */
 .fondo::after {
     content: "";
     position: absolute;
@@ -96,6 +125,8 @@ svg {
     background: linear-gradient(180deg, rgba(5, 10, 21, .76) 0%, rgba(5, 10, 21, .45) 45%, rgba(5, 10, 21, .82) 100%);
 }
 
+/* 中文：雪花背景视频，裁剪填满屏幕。 */
+/* Español: Vídeo de nieve de fondo, recortado para llenar la pantalla. */
 .fondo__video {
     position: absolute;
     inset: 0;
@@ -104,6 +135,10 @@ svg {
     object-fit: cover;
 }
 
+/* ---------------------------------------------------------------------
+   中文：页眉（学校名称 + 音乐按钮）。
+   Español: Cabecera (nombre del centro + botón de música).
+   --------------------------------------------------------------------- */
 .marca {
     position: relative;
     z-index: 2;
@@ -112,9 +147,10 @@ svg {
     justify-content: space-between;
     gap: 1rem;
     padding: 1.2rem 1.5rem;
-    animation: aparecer .9s ease both;
+    animation: aparecer .9s ease both; /* 中文：进场动画 / Español: animación de entrada */
 }
 
+/* 中文：学校名称 / Español: nombre del centro */
 .marca__nombre {
     font-family: var(--display);
     font-size: .95rem;
@@ -123,6 +159,7 @@ svg {
     color: #f5e7c9;
 }
 
+/* 中文：副标题（城市·学年）/ Español: subtítulo (ciudad · curso) */
 .marca__sub {
     margin-top: .15rem;
     font-size: .62rem;
@@ -131,6 +168,8 @@ svg {
     color: rgba(232, 194, 122, .75);
 }
 
+/* 中文：音乐按钮，默认隐藏（无 JS 时不显示）。
+   Español: Botón de música, oculto por defecto (no se muestra sin JS). */
 .musica {
     display: none;
     align-items: center;
@@ -148,30 +187,40 @@ svg {
     transition: background .25s ease, border-color .25s ease, color .25s ease;
 }
 
+/* 中文：当 <html> 有 js 类时才显示按钮（渐进增强）。 */
+/* Español: Solo se muestra si <html> tiene la clase js (mejora progresiva). */
 .js .musica {
     display: inline-flex;
 }
 
+/* 中文：按钮图标尺寸 / Español: tamaño del icono del botón */
 .musica svg {
     width: 16px;
     height: 16px;
 }
 
+/* 中文：悬停/聚焦状态 / Español: estado hover / focus */
 .musica:hover, .musica:focus-visible {
     border-color: var(--oro);
     background: rgba(232, 194, 122, .14);
 }
 
+/* 中文：音乐开启时的按钮外观 / Español: aspecto del botón cuando la música está activa */
 .musica[aria-pressed="true"] {
     background: var(--oro);
     border-color: var(--oro);
     color: #10241c;
 }
 
+/* 中文：隐藏原生 audio 元素 / Español: oculta el elemento audio nativo */
 .audio {
     display: none;
 }
 
+/* ---------------------------------------------------------------------
+   中文：主内容区——居中卡片。
+   Español: Contenido principal: centra la tarjeta.
+   --------------------------------------------------------------------- */
 .principal {
     position: relative;
     z-index: 1;
@@ -182,6 +231,9 @@ svg {
     padding: 1rem 1rem 2rem;
 }
 
+/* ---------------------------------------------------------------------
+   中文：页脚版权信息 / Español: Pie de página con créditos.
+   --------------------------------------------------------------------- */
 .creditos {
     position: relative;
     z-index: 2;
@@ -194,50 +246,66 @@ svg {
     border-top: 1px solid rgba(232, 194, 122, .12);
 }
 
+/* 中文：邮件链接那一行 / Español: línea del enlace de correo */
 .creditos__enlace {
     margin-top: .3rem;
 }
 
+/* 中文：页脚链接样式 / Español: estilo de los enlaces del pie */
 .creditos a {
     color: rgba(232, 194, 122, .8);
     text-decoration: underline;
     text-underline-offset: 2px;
 }
 
+/* ---------------------------------------------------------------------
+   中文：卡片本体——3D 透视容器，并有悬浮动画。
+   Español: La tarjeta: contenedor con perspectiva 3D y animación flotante.
+   --------------------------------------------------------------------- */
 .tarjeta {
     position: relative;
-    width: min(90vw, 400px);
+    width: min(90vw, 400px); /* 中文：自适应宽度 / Español: ancho adaptable */
     height: 520px;
-    perspective: 1200px;
-    animation: flotar 8s ease-in-out infinite;
+    perspective: 1200px; /* 中文：3D 深度 / Español: profundidad 3D */
+    animation: flotar 8s ease-in-out infinite; /* 中文：上下漂浮 / Español: flotación vertical */
 }
 
+/* 中文：卡片内层，负责 3D 旋转。 */
+/* Español: Interior de la tarjeta, encargado del giro 3D. */
 .tarjeta__interior {
     position: relative;
     height: 100%;
     transform-style: preserve-3d;
-    transition: transform .9s ease;
+    transition: transform .9s ease; /* 中文：旋转过渡 / Español: transición del giro */
 }
 
+/* 中文：复选框被勾选时，卡片旋转 180°（显示背面）。 */
+/* Español: Cuando el checkbox está marcado, la tarjeta gira 180° (muestra el dorso). */
 #abrir:checked ~ .tarjeta .tarjeta__interior {
     transform: rotateY(180deg);
 }
 
+/* 中文：用键盘聚焦复选框时，正面显示焦点轮廓。 */
+/* Español: Al enfocar el checkbox con teclado, la cara frontal muestra contorno. */
 #abrir:focus-visible ~ .tarjeta .cara--frente {
     outline: 2px solid var(--oro);
     outline-offset: 5px;
 }
 
+/* 中文：卡片的两个面（正面/背面）通用样式。 */
+/* Español: Estilo común de las dos caras (frente y dorso). */
 .cara {
     position: absolute;
     inset: 0;
     border-radius: 18px;
     overflow: hidden;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    transition: visibility 0s linear .45s;
+    backface-visibility: hidden; /* 中文：隐藏背面 / Español: oculta la cara trasera */
+    -webkit-backface-visibility: hidden; /* 中文：Safari 前缀 / Español: prefijo Safari */
+    transition: visibility 0s linear .45s; /* 中文：旋转一半后再切换可见性 / Español: cambia visibilidad a mitad del giro */
 }
 
+/* 中文：正面——绿色渐变、居中内容。 */
+/* Español: Frente: degradado verde con contenido centrado. */
 .cara--frente {
     display: flex;
     flex-direction: column;
@@ -251,6 +319,8 @@ svg {
     box-shadow: 0 25px 60px rgba(0, 0, 0, .6);
 }
 
+/* 中文：正面内部的细金色描边框。 */
+/* Español: Marco interior dorado fino de la cara frontal. */
 .cara--frente::after {
     content: "";
     position: absolute;
@@ -260,13 +330,15 @@ svg {
     pointer-events: none;
 }
 
+/* 中文：背面——米色纸质感，预先旋转 180°，默认不可见。 */
+/* Español: Dorso: color papel crema, pre-girado 180° y oculto por defecto. */
 .cara--dorso {
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: .55rem;
     padding: 24px;
-    overflow-y: auto;
+    overflow-y: auto; /* 中文：内容过多时可滚动 / Español: scroll si hay mucho contenido */
     background: #f7efdf;
     border: 1px solid #d8c39a;
     color: var(--tinta);
@@ -274,14 +346,17 @@ svg {
     visibility: hidden;
 }
 
+/* 中文：打开时显示背面 / Español: al abrir, muestra el dorso */
 #abrir:checked ~ .tarjeta .cara--dorso {
     visibility: visible;
 }
 
+/* 中文：打开时隐藏正面 / Español: al abrir, oculta el frente */
 #abrir:checked ~ .tarjeta .cara--frente {
     visibility: hidden;
 }
 
+/* 中文：正面“贺卡”小标签 / Español: etiqueta "Felicitación" del frente */
 .frente__sello {
     font-size: .6rem;
     letter-spacing: .26em;
@@ -289,22 +364,26 @@ svg {
     color: rgba(232, 194, 122, .9);
 }
 
+/* 中文：星星图标 / Español: icono de estrella */
 .frente__estrella {
     width: 48px;
     height: 48px;
     color: var(--oro);
 }
 
+/* 中文：标题容器 / Español: contenedor del título */
 .titulo {
     margin: 0;
     line-height: .95;
 }
 
+/* 中文：标题的两行（Feliz / Navidad）/ Español: las dos líneas del título */
 .titulo__feliz, .titulo__navidad {
     display: block;
     font-family: var(--display);
 }
 
+/* 中文：“Feliz” 斜体小字 / Español: "Feliz" en cursiva pequeña */
 .titulo__feliz {
     font-style: italic;
     font-size: 1.2rem;
@@ -312,6 +391,7 @@ svg {
     color: #f2e6c9;
 }
 
+/* 中文：“Navidad” 金色大字 / Español: "Navidad" grande en dorado */
 .titulo__navidad {
     font-weight: 400;
     font-size: 3.3rem;
@@ -319,14 +399,17 @@ svg {
     color: var(--oro);
 }
 
+/* 中文：年份 / Español: año */
 .frente__anio {
     font-family: var(--display);
     font-size: .82rem;
     letter-spacing: .4em;
-    text-indent: .4em;
+    text-indent: .4em; /* 中文：抵消字间距造成的偏移 / Español: compensa el interletraje */
     color: rgba(232, 194, 122, .9);
 }
 
+/* 中文：“打开贺卡”按钮（label 模拟按钮）。 */
+/* Español: Botón "Abrir la tarjeta" (label que simula un botón). */
 .boton {
     position: relative;
     z-index: 2;
@@ -344,11 +427,13 @@ svg {
     transition: background .3s ease, color .3s ease;
 }
 
+/* 中文：按钮悬停/聚焦时反色 / Español: al pasar/enfocar, invierte colores */
 .boton:hover, .boton:focus-visible {
     background: var(--oro);
     color: #10241c;
 }
 
+/* 中文：正面底部小字 / Español: letra pequeña del pie del frente */
 .frente__pie {
     font-size: .52rem;
     letter-spacing: .16em;
@@ -356,6 +441,8 @@ svg {
     color: rgba(232, 194, 122, .55);
 }
 
+/* 中文：覆盖整个正面的可点击区域（点击任意处即可打开）。 */
+/* Español: Zona clicable que cubre todo el frente (clic en cualquier parte abre). */
 .toque {
     position: absolute;
     inset: 0;
@@ -363,18 +450,23 @@ svg {
     cursor: pointer;
 }
 
+/* ---------------------------------------------------------------------
+   中文：背面内容布局 / Español: Diseño del contenido del dorso.
+   --------------------------------------------------------------------- */
 .dorso__cuerpo {
     display: flex;
     flex-direction: column;
     gap: .55rem;
 }
 
+/* 中文：文字区块 / Español: bloque de textos */
 .dorso__textos {
     display: flex;
     flex-direction: column;
     gap: .55rem;
 }
 
+/* 中文：背面标题 / Español: título del dorso */
 .dorso__titulo {
     margin: .1rem 0 .2rem;
     font-family: var(--display);
@@ -384,12 +476,14 @@ svg {
     color: #1c3a2c;
 }
 
+/* 中文：背面正文段落 / Español: párrafos del dorso */
 .dorso__texto {
     font-size: .8rem;
     line-height: 1.5;
     color: #435247;
 }
 
+/* 中文：签名区（左侧金色竖线）/ Español: firma (línea vertical dorada a la izquierda) */
 .firma {
     margin-top: .3rem;
     padding-left: .75rem;
@@ -399,10 +493,12 @@ svg {
     color: #5c4a2a;
 }
 
+/* 中文：签名中的加粗名字 / Español: nombre en negrita dentro de la firma */
 .firma strong {
     color: #1c3a2c;
 }
 
+/* 中文：链接组容器 / Español: contenedor del grupo de enlaces */
 .enlaces {
     display: flex;
     flex-direction: column;
@@ -412,6 +508,8 @@ svg {
     border-top: 1px dashed rgba(32, 53, 43, .25);
 }
 
+/* 中文：单个链接（图标 + 文字 + 箭头）。 */
+/* Español: Enlace individual (icono + texto + flecha). */
 .enlace {
     display: flex;
     align-items: center;
@@ -425,11 +523,13 @@ svg {
     transition: background .2s ease, border-color .2s ease;
 }
 
+/* 中文：链接悬停/聚焦 / Español: enlace en hover / focus */
 .enlace:hover, .enlace:focus-visible {
     background: rgba(32, 53, 43, .07);
     border-color: rgba(32, 53, 43, .4);
 }
 
+/* 中文：链接图标 / Español: icono del enlace */
 .enlace__icono {
     width: 18px;
     height: 18px;
@@ -437,11 +537,13 @@ svg {
     color: #2f5a45;
 }
 
+/* 中文：链接文字 / Español: texto del enlace */
 .enlace__texto {
     flex: 1;
     line-height: 1.2;
 }
 
+/* 中文：外链箭头 / Español: flecha de enlace externo */
 .enlace__flecha {
     flex: none;
     font-size: 1rem;
@@ -449,6 +551,7 @@ svg {
     opacity: .55;
 }
 
+/* 中文：“返回封面”链接 / Español: enlace "Volver a la portada" */
 .volver {
     align-self: flex-start;
     margin-top: .2rem;
@@ -459,6 +562,10 @@ svg {
     cursor: pointer;
 }
 
+/* ---------------------------------------------------------------------
+   中文：动画关键帧 / Español: Fotogramas clave de las animaciones.
+   --------------------------------------------------------------------- */
+/* 中文：淡入 + 上移（页眉进场）/ Español: fade-in + subida (entrada de cabecera) */
 @keyframes aparecer {
     from {
         opacity: 0;
@@ -472,6 +579,7 @@ svg {
 
 }
 
+/* 中文：上下浮动（卡片呼吸感）/ Español: flotación vertical (respiración de la tarjeta) */
 @keyframes flotar {
     0%, 100% {
         transform: translateY(0);
@@ -483,6 +591,10 @@ svg {
 
 }
 
+/* ---------------------------------------------------------------------
+   中文：响应式断点 / Español: Puntos de ruptura responsivos.
+   --------------------------------------------------------------------- */
+/* 中文：≥720px 平板/桌机 / Español: ≥720px tableta/escritorio */
 @media (min-width: 720px) {
     .tarjeta {
         width: 420px;
@@ -495,6 +607,8 @@ svg {
 
 }
 
+/* 中文：≥1400px 大屏——背面改为两栏布局。 */
+/* Español: ≥1400px pantalla grande; el dorso pasa a dos columnas. */
 @media (min-width: 1400px) {
     .tarjeta {
         width: 500px;
@@ -539,6 +653,7 @@ svg {
 
 }
 
+/* 中文：≥1800px 超大屏 / Español: ≥1800px pantalla extra grande */
 @media (min-width: 1800px) {
     .tarjeta {
         width: 560px;
@@ -563,6 +678,8 @@ svg {
 
 }
 
+/* 中文：≤600px 手机——音乐按钮只留图标。 */
+/* Español: ≤600px móvil; el botón de música solo muestra el icono. */
 @media (max-width: 600px) {
     .musica {
         padding: .5rem;
@@ -574,6 +691,8 @@ svg {
 
 }
 
+/* 中文：≤380px 小屏手机——缩小字号与间距。 */
+/* Español: ≤380px móvil pequeño; reduce tamaños y espaciados. */
 @media (max-width: 380px) {
     .marca__nombre {
         font-size: .8rem;
@@ -603,6 +722,8 @@ svg {
 
 }
 
+/* 中文：屏幕高度较小时缩小卡片，确保整页可见。 */
+/* Español: Si la pantalla es baja, reduce la tarjeta para que quepa todo. */
 @media (max-height: 700px) {
     .tarjeta {
         height: 460px;
@@ -626,6 +747,8 @@ svg {
 
 }
 
+/* 中文：用户偏好“减少动态效果”时，几乎禁用所有动画，并隐藏视频只留海报图。 */
+/* Español: Si el usuario prefiere menos movimiento, casi desactiva las animaciones y oculta el vídeo (deja el póster). */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: .01ms !important;
