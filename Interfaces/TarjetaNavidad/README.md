@@ -6,7 +6,7 @@ Proyecto del módulo de Diseño de Interfaces Web (2º DAW), curso 2026/2027.
 - **Autoría:** `SihaoLi`
 - **Centro:** IES Enrique Tierno Galván · Madrid
 - **Tecnologías:** HTML5, CSS3 y un archivo pequeño de JavaScript opcional.
-- **Recursos externos:** un vídeo y una grabación musical de dominio público (CC0 y USAF Band). El resto (SVG, iconos y código) es propio.
+- **Recursos externos:** un vídeo y una grabación musical de dominio público (CC0 y USAF Band), y dos imágenes del centro (escudo y foto de la comunidad). El resto (SVG, iconos y código) es propio.
 
 ---
 
@@ -59,12 +59,13 @@ Después, abre <http://localhost:8000/>.
 | Animaciones y transiciones | Vídeo de nieve de fondo, tarjeta que flota y giro 3D al abrirla. |
 | Elementos interactivos | La tarjeta se abre y se cierra con un clic o con el teclado; botón de música; enlaces con hover y foco. |
 | Diseño de interfaces | Paleta nocturna, tipografía con serifa para el título y una composición sencilla y responsive. |
+| Identidad del centro | Escudo en la portada y foto de la comunidad en el dorso (pantallas grandes). |
 | Música o efectos de sonido | Villancico inglés *We Wish You a Merry Christmas*, interpretado por Starlifter and Roots in Blue (USAF Band of Mid-America), en bucle y con un botón para activarlo o desactivarlo. |
 | Diseño responsive | Una columna flexible, tamaños con `min()` y puntos de ruptura para móvil y escritorio. |
 | Enlaces | Web del centro y repositorio de GitHub en el dorso de la tarjeta. |
 | Compartir | Enlace **Enviar por correo** en el pie, con asunto y mensaje preparados. |
 | Servidor local o Internet | Se puede abrir en local o publicar en GitHub Pages, Netlify o AWS S3. |
-| Recursos y créditos | Fondo y música de dominio público; SVG, iconos y código propios. Créditos en el pie y en este README. |
+| Recursos y créditos | Fondo y música de dominio público; escudo y foto del centro; SVG, iconos y código propios. Créditos en el pie y en este README. |
 
 ---
 
@@ -79,6 +80,8 @@ TarjetaNavidad/
 │   └── tarjeta.js      → enlace de correo y música
 ├── assets/
 │   ├── favicon.svg     → icono de la pestaña
+│   ├── icono-tierno.png → escudo del centro
+│   ├── tierno-gente.jpg → foto de la comunidad educativa
 │   ├── fondo-nieve.jpg → póster (fotograma del vídeo)
 │   ├── fondo-nieve.webm → vídeo de nieve (CC0, en bucle)
 │   └── musica-navidad.mp3 → villancico inglés (dominio público, en bucle)
@@ -177,6 +180,8 @@ el botón de música.
 | --- | --- | --- |
 | Vídeo de fondo | Peter Cooper Jr., Wikimedia Commons | CC0 |
 | Póster y capa oscura | Fotograma del vídeo + CSS propio | CC0 / CC BY-NC-SA 4.0 |
+| Escudo del centro | Web oficial del IES Enrique Tierno Galván | Uso educativo |
+| Foto de la comunidad | Archivo del centro (proporcionada por el autor) | Uso educativo |
 | Iconos de enlace (globo y código) y flecha | SVG propios + flecha Unicode | CC BY-NC-SA 4.0 |
 | Música de fondo | *We Wish You a Merry Christmas*, Starlifter and Roots in Blue / USAF Band of Mid-America | Dominio público |
 | Tipografías | Fuentes del sistema (Georgia, Segoe UI…) | Sin descarga externa |
@@ -188,6 +193,10 @@ el botón de música.
 - **Música:** [We Wish You a Merry Christmas](<https://commons.wikimedia.org/wiki/File:We_Wish_You_a_Merry_Christmas_(2020)_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3>),
   de Starlifter and Roots in Blue / United States Air Force Band of Mid-America,
   **dominio público**.
+- **Escudo:** [icono del profesor Tierno](<https://site.educa.madrid.org/ies.tiernogalvan.madrid/wp-content/uploads/ies.tiernogalvan.madrid/2022/05/icono-profesor-tierno-sombra.png>),
+  de la web oficial del centro; se usa con fines educativos.
+- **Foto de la comunidad:** `tierno-gente.jpg`, imagen del centro proporcionada por el
+  autor; se usa con fines educativos.
 - Los iconos y el código son propios; el fondo y la música son de dominio público y no
   requieren permiso, aunque se acreditan igualmente.
 - La licencia propuesta es **CC BY-NC-SA 4.0**

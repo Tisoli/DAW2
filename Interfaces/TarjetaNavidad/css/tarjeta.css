@@ -364,11 +364,22 @@ svg {
     color: rgba(232, 194, 122, .9);
 }
 
-/* 中文：星星图标 / Español: icono de estrella */
-.frente__estrella {
-    width: 48px;
-    height: 48px;
-    color: var(--oro);
+/* 中文：校徽与学校社区照片 / Español: escudo del centro y foto de la comunidad */
+.frente__escudos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .8rem;
+}
+
+.frente__escudo {
+    width: 88px;
+    height: 88px;
+    flex: none;
+    border: 1px solid rgba(232, 194, 122, .55);
+    border-radius: 50%;
+    background: #fff;
+    object-fit: cover;
 }
 
 /* 中文：标题容器 / Español: contenedor del título */
@@ -496,6 +507,11 @@ svg {
 /* 中文：签名中的加粗名字 / Español: nombre en negrita dentro de la firma */
 .firma strong {
     color: #1c3a2c;
+}
+
+/* 中文：背面学校照片，默认隐藏，大屏显示 / Español: foto del dorso; oculta salvo en pantallas grandes */
+.dorso__foto {
+    display: none;
 }
 
 /* 中文：链接组容器 / Español: contenedor del grupo de enlaces */
@@ -631,6 +647,27 @@ svg {
         font-size: .76rem;
     }
 
+    .frente__escudo {
+        width: 108px;
+        height: 108px;
+    }
+
+    .dorso__foto {
+        display: block;
+        margin: .6rem 0 0;
+        overflow: hidden;
+        border: 1px solid rgba(32, 53, 43, .2);
+        border-radius: 12px;
+    }
+
+    .dorso__foto img {
+        display: block;
+        width: 100%;
+        height: 130px;
+        object-fit: cover;
+        object-position: center 62%;
+    }
+
     .dorso__cuerpo {
         flex-direction: row;
         align-items: flex-start;
@@ -676,10 +713,26 @@ svg {
         font-size: .8rem;
     }
 
+    .frente__escudo {
+        width: 120px;
+        height: 120px;
+    }
+
+    .dorso__foto img {
+        height: 150px;
+    }
+
 }
 
 /* 中文：≤600px 手机——音乐按钮只留图标。 */
 /* Español: ≤600px móvil; el botón de música solo muestra el icono. */
+@media (min-width: 601px) and (max-width: 1399px) {
+    .cara--frente {
+        padding: 24px 20px;
+        gap: .65rem;
+    }
+}
+
 @media (max-width: 600px) {
     .musica {
         padding: .5rem;
@@ -687,6 +740,16 @@ svg {
 
     .musica__texto {
         display: none;
+    }
+
+    .cara--frente {
+        padding: 24px 20px;
+        gap: .7rem;
+    }
+
+    .frente__escudo {
+        width: 80px;
+        height: 80px;
     }
 
 }
@@ -704,8 +767,13 @@ svg {
     }
 
     .cara--frente {
-        padding: 22px 18px;
-        gap: .7rem;
+        padding: 20px 16px;
+        gap: .55rem;
+    }
+
+    .frente__escudo {
+        width: 72px;
+        height: 72px;
     }
 
     .cara--dorso {

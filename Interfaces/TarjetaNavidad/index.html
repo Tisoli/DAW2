@@ -65,11 +65,11 @@
                 <!-- 中文：卡片正面 / Español: Cara frontal de la tarjeta -->
                 <article class="cara cara--frente">
                     <p class="frente__sello">Felicitación de Navidad</p>
-                    <!-- 中文：装饰性星星图标（读屏忽略）/ Español: Estrella decorativa (ignorada por lectores) -->
-                    <svg class="frente__estrella" viewBox="0 0 64 64" aria-hidden="true">
-                        <path d="M32 4c2 16 12 26 28 28-16 2-26 12-28 28-2-16-12-26-28-28C20 30 30 20 32 4Z"
-                            fill="currentColor" />
-                    </svg>
+                    <!-- 中文：学校徽章 + 学校社区照片 / Español: escudo del centro + foto de la comunidad educativa -->
+                    <div class="frente__escudos">
+                        <img class="frente__escudo" src="assets/icono-tierno.png" width="600" height="599"
+                            alt="Escudo del IES Enrique Tierno Galván">
+                    </div>
                     <!-- 中文：主标题（Feliz Navidad）/ Español: Título principal (Feliz Navidad) -->
                     <h1 class="titulo" id="titulo-tarjeta">
                         <span class="titulo__feliz">Feliz</span>
@@ -144,6 +144,12 @@
                         </a>
                         </div>
                     </div>
+
+                    <!-- 中文：学校社区照片，大屏翻页后显示 / Español: foto de la comunidad; se muestra en pantallas grandes -->
+                    <figure class="dorso__foto">
+                        <img src="assets/tierno-gente.jpg" width="700" height="525"
+                            alt="Comunidad educativa del IES Enrique Tierno Galván">
+                    </figure>
 
                     <!-- 中文：“返回封面”按钮（再次勾选复选框即关闭） -->
                     <!-- Español: Botón "Volver a la portada" (vuelve a marcar el checkbox para cerrar) -->
