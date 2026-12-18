@@ -16,7 +16,8 @@
     body {
         background-color: green;
     }
-    *{
+
+    * {
         color: yellow;
     }
 </style>
@@ -63,12 +64,15 @@
                 </div>
             </div>
             <div class="row justify-content-center">
-                <div class="col-md-6 mb-3">
-                    <div class="form-check d-flex justify-content-center">
-                        <input type="checkbox" name="checkbox1" class="form-check-input me-2" id="checkbox1">
-                        <label for="checkbox1" class="form-check-label">Acepto los terminos y condiciones</label>
+                <div class="col-md-6 mb-3 d-flex justify-content-center">
+
+                    <div class="d-inline-block">
+                        <div class="form-check mb-2">
+                            <input type="checkbox" name="checkbox1" class="form-check-input" id="checkbox1">
+                            <label for="checkbox1" class="form-check-label">Acepto los terminos y condiciones</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Envia</button>
                     </div>
-                    <button type="submit" class="btn btn-primary w-100">Envia</button>
                 </div>
             </div>
         </form>
