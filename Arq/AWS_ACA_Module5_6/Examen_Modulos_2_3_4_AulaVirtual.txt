@@ -1,0 +1,625 @@
+Al diseñar una solución de almacenamiento en S3 para cumplir con regulaciones locales que exigen que la información de los clientes no salga del país, ¿qué factor guía la elección de la Región?
+Pregunta 1Respuesta
+
+a.
+Leyes de privacidad de datos y conformidad normativa
+
+b.
+El costo de las instancias de EC2 de la serie t2
+
+c.
+La velocidad de la memoria RAM instalada
+
+d.
+La presencia de servicios de contenedores sin servidor
+Retroalimentación
+La respuesta correcta es: Leyes de privacidad de datos y conformidad normativa
+Pregunta 2
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Si en un bucket con versiones activadas se realiza una solicitud DELETE simple sobre una clave de objeto sin especificar ID de versión, ¿qué ocurre?
+Pregunta 2Respuesta
+
+a.
+Se genera un error de código 500 en el servido
+
+b.
+La solicitud es ignorada por el bucket
+
+c.
+Las versiones permanecen en el bucket y Amazon S3 inserta un marcador de eliminación
+
+d.
+Se eliminan permanentemente todas las versiones históricas del objeto
+Retroalimentación
+La respuesta correcta es: Las versiones permanecen en el bucket y Amazon S3 inserta un marcador de eliminación
+Pregunta 3
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cómo se define una Zona de Disponibilidad (AZ) en AWS?
+Pregunta 3Respuesta
+
+a.
+Una ubicación conformada por uno o más centros de datos aislados de errores y conectados por enlaces privados de alta velocidad
+
+b.
+Un servidor en las instalaciones del cliente sin conexión a AWS
+
+c.
+Una aplicación móvil para configurar la facturación
+
+d.
+Una ciudad entera donde AWS opera servicios de transmisión de televisión
+Retroalimentación
+La respuesta correcta es: Una ubicación conformada por uno o más centros de datos aislados de errores y conectados por enlaces privados de alta velocidad
+Pregunta 4
+Incorrecta
+Se puntúa 0,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál de las siguientes acciones apoya directamente el pilar de Sostenibilidad?
+Pregunta 4Respuesta
+
+a.
+Maximizar la utilización y elegir hardware y software eficientes.
+
+b.
+Evitar el uso de servicios administrados o sin servidor
+
+c.
+Duplicar la infraestructura física en todos los países sin análisis previo.
+
+d.
+Mantener servidores encendidos a máxima capacidad sin importar si se usan
+Retroalimentación
+La respuesta correcta es: Maximizar la utilización y elegir hardware y software eficientes.
+Pregunta 5
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál es la diferencia entre una política basada en la identidad y una política basada en recursos?
+Pregunta 5Respuesta
+
+a.
+La basada en la identidad siempre deniega el acceso y la basada en recursos siempre lo permite
+
+b.
+La basada en la identidad es temporal y la de recursos es permanente.
+
+c.
+No existe ninguna diferencia
+
+d.
+La basada en la identidad se adjunta a un usuario, grupo o rol; la basada en recursos se adjunta directamente a un recurso de AWS.
+Retroalimentación
+La respuesta correcta es: La basada en la identidad se adjunta a un usuario, grupo o rol; la basada en recursos se adjunta directamente a un recurso de AWS.
+Pregunta 6
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál es el propósito del servicio AWS IAM Identity Center (sucesor de AWS Single Sign-On)
+Pregunta 6Respuesta
+
+a.
+Almacenar videos HTML5 en nodos periférico
+
+b.
+Administrar de forma centralizada el acceso mediante credenciales administrativas o temporales
+
+c.
+Asignar direcciones IP públicas a los servidores de aplicacione
+
+d.
+Sustituir a Amazon S3 como almacenamiento de objetos
+Retroalimentación
+La respuesta correcta es: Administrar de forma centralizada el acceso mediante credenciales administrativas o temporales
+Pregunta 7
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué es un "Grupo de IAM"?
+Pregunta 7Respuesta
+
+a.
+Una colección de usuarios de IAM a los que se les concede una autorización idéntica
+
+b.
+Un archivo JSON que contiene claves criptográficas en texto plano
+
+c.
+Un tipo de bucket especial en Amazon S3
+
+d.
+Un conjunto de servidores físicos en el centro de datos local
+Retroalimentación
+La respuesta correcta es: Una colección de usuarios de IAM a los que se les concede una autorización idéntica
+Pregunta 8
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿A qué pilar del Marco de AWS Well-Architected corresponde la práctica recomendada de "visualizar toda la carga de trabajo como código"?
+Pregunta 8Respuesta
+
+a.
+Excelencia operativa
+
+b.
+Seguridad
+
+c.
+Optimización de costos
+
+d.
+Sostenibilidad
+Retroalimentación
+La respuesta correcta es: Excelencia operativa
+Pregunta 9
+Incorrecta
+Se puntúa 0,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál es un principio clave del pilar de Eficiencia del rendimiento?
+Pregunta 9Respuesta
+
+a.
+Utilizar siempre servidores dedicados en lugar de servicios administrados
+
+b.
+Configurar manualmente cada instancia cuando aumente el tráfico
+
+c.
+Democratizar las tecnologías avanzadas y elegir recursos eficientes adaptados a la carga
+
+d.
+Evitar el uso de almacenamiento en caché para no duplicar datos
+Retroalimentación
+La respuesta correcta es: Democratizar las tecnologías avanzadas y elegir recursos eficientes adaptados a la carga
+Pregunta 10
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Para qué sirve habilitar AWS CloudTrail dentro de la estrategia de seguridad?
+Pregunta 10Respuesta
+
+a.
+Para bloquear el tráfico entrante a nivel de puerto físico
+
+b.
+Para compilar archivos Java de forma remota
+
+c.
+Para reemplazar las zonas de disponibilidad en caso de fallo
+
+d.
+Para mantener la trazabilidad de las acciones y solicitudes.
+Retroalimentación
+La respuesta correcta es: Para mantener la trazabilidad de las acciones y solicitudes.
+Pregunta 11
+Incorrecta
+Se puntúa 0,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Si un usuario recibe un error 404 Not Found al intentar descargar la versión actual de un objeto en un bucket con versiones, ¿qué indica esto comúnmente?
+Pregunta 11Respuesta
+
+a.
+Que el usuario olvidó ingresar la contraseña del usuario raíz
+
+b.
+Que la política de IAM bloqueó la conexión TLS
+
+c.
+Que la versión más reciente del objeto es un marcador de eliminación
+
+d.
+Que el bucket de S3 fue eliminado físicamente
+Retroalimentación
+La respuesta correcta es: Que la versión más reciente del objeto es un marcador de eliminación
+Pregunta 12
+Incorrecta
+Se puntúa 0,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Para qué sirven las Zonas Locales de AWS (AWS Local Zones)?
+Pregunta 12Respuesta
+
+a.
+Para almacenar archivos que no se han utilizado en más de 10 año
+
+b.
+Para colocar servicios de cómputo y almacenamiento más cerca de grandes centros poblado
+
+c.
+Para realizar copias de seguridad exclusivamente en cintas magnética
+
+d.
+Para reemplazar las regiones globales por completo
+Retroalimentación
+La respuesta correcta es: Para colocar servicios de cómputo y almacenamiento más cerca de grandes centros poblado
+Pregunta 13
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+De forma predeterminada, ¿cuál es el estado de seguridad de los buckets y objetos recién creados en Amazon S3?
+Pregunta 13Respuesta
+
+a.
+Se comparten automáticamente con AWS Trusted Advisor
+
+b.
+Son accesibles por cualquier cuenta de la misma región
+
+c.
+Son privados y están protegidos, con cifrado del servidor habilitado por defecto
+
+d.
+Tienen acceso público de lectura para cualquier usuario de Internet
+Retroalimentación
+La respuesta correcta es: Son privados y están protegidos, con cifrado del servidor habilitado por defecto
+Pregunta 14
+Incorrecta
+Se puntúa 0,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué beneficio ofrece alojar un sitio web estático directamente en Amazon S3?
+Pregunta 14Respuesta
+
+a.
+Cifra automáticamente las contraseñas del usuario raíz
+
+b.
+Permite ejecutar código de servidor en PHP y bases de datos relacionales locales
+
+c.
+Escala automáticamente para hacer frente a picos de demanda
+
+d.
+Elimina la necesidad de usar nombres de dominio
+Retroalimentación
+La respuesta correcta es: Escala automáticamente para hacer frente a picos de demanda
+Pregunta 15
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cómo se logra simular una estructura de carpetas dentro de un bucket de Amazon S3?
+Pregunta 15Respuesta
+
+a.
+Creando particiones de disco en bloques
+
+b.
+Formateando el bucket con el sistema de archivos NTFS
+
+c.
+Modificando las políticas de grupo de IAM
+
+d.
+Utilizando prefijos en los nombres de las claves de objeto
+Retroalimentación
+La respuesta correcta es: Utilizando prefijos en los nombres de las claves de objeto
+Pregunta 16
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cómo puede el propietario de un bucket eliminar un objeto de forma PERMANENTE en un bucket con control de versiones activado?
+Pregunta 16Respuesta
+
+a.
+Desactivando la conexión a Interne
+
+b.
+Incluyendo esa acción en la política de IAM
+
+c.
+Eliminado el bucket de S3 donde se encuentra el recurso
+
+d.
+Emitiendo una solicitud DELETE especificando la clave del objeto junto con su ID de versión específica
+Retroalimentación
+La respuesta correcta es: Emitiendo una solicitud DELETE especificando la clave del objeto junto con su ID de versión específica
+Pregunta 17
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál es una de las responsabilidades principales del rol de un arquitecto de la nube?
+Pregunta 17Respuesta
+
+a.
+Programar manualmente todas las aplicaciones móviles de la empresa
+
+b.
+Establecer estrategias técnicas de nube con líderes empresariales y analizar soluciones para los requisitos
+
+c.
+Administrar la nómina y el entrenamiento de cumplimiento de los empleados
+
+d.
+Reemplazar físicamente los discos duros defectuosos en los centros de datos de AWS
+Retroalimentación
+La respuesta correcta es: Establecer estrategias técnicas de nube con líderes empresariales y analizar soluciones para los requisitos
+Pregunta 18
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Para objetos de gran tamaño (superiores a 100 MB), ¿qué característica de S3 se recomienda para optimizar la carga y la recuperación ante fallos de red?
+Pregunta 18Respuesta
+
+a.
+Transferencia por correo electrónico
+
+b.
+Carga única mediante API REST PUT
+
+c.
+Carga multiparte 
+
+d.
+Replicación en cinta magnética
+Retroalimentación
+La respuesta correcta es: Carga multiparte 
+Pregunta 19
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué elemento de una política de IAM es OBLIGATORIO en una política basada en recursos pero IMPLÍCITO en una basada en identidad?
+Pregunta 19Respuesta
+
+a.
+"Statement"
+
+b.
+"Version"
+
+c.
+"Principal"
+
+d.
+"Effect"
+Retroalimentación
+La respuesta correcta es: "Principal"
+Pregunta 20
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿En qué consiste el cifrado del lado del cliente (Client-side Encryption) para datos en reposo?
+Pregunta 20Respuesta
+
+a.
+AWS cifra los datos automáticamente al guardarlos en los discos de S3
+
+b.
+El servidor de base de datos descifra los datos antes de transmitirlos
+
+c.
+Se envían los datos en texto plano y se cifran únicamente al llegar al bucket
+
+d.
+El cliente cifra los datos antes de enviarlos al entorno de nube de AWS y los descifra tras descargarlos.
+Retroalimentación
+La respuesta correcta es: El cliente cifra los datos antes de enviarlos al entorno de nube de AWS y los descifra tras descargarlos.
+Pregunta 21
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Si una política contiene un enunciado con _"Effect": "Deny" , "Action": "ec2:RunInstances"_ y la condición _"StringNotEquals": {"ec2:InstanceType": ["t2.micro", "t2.small"]}_ , ¿cuál es su resultado?
+Pregunta 21Respuesta
+
+a.
+Borra automáticamente las instancias t2.micro existentes
+
+b.
+Deniega la ejecución de instancias EC2 a menos que sean de tipo t2.micro o t2.small
+
+c.
+Permite ejecutar cualquier tipo de instancia excepto t2.micro
+
+d.
+Deniega la ejecución de cualquier tipo de instancia
+Retroalimentación
+La respuesta correcta es: Deniega la ejecución de instancias EC2 a menos que sean de tipo t2.micro o t2.small
+Pregunta 22
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué objetivo busca el pilar de Fiabilidad en el Marco de Well-Architected?
+Pregunta 22Respuesta
+
+a.
+Recuperarse rápidamente de errores y satisfacer la demanda informática de forma dinámica
+
+b.
+Garantizar que las aplicaciones se ejecuten únicamente en una ubicación física fija
+
+c.
+Reducir el costo del almacenamiento en un 90% obligatoriamente
+
+d.
+Eliminar la necesidad de monitorear los recursos informáticos
+Retroalimentación
+La respuesta correcta es: Recuperarse rápidamente de errores y satisfacer la demanda informática de forma dinámica
+Pregunta 23
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué ventaja ofrece la herramienta AWS Well-Architected Tool (AWS WA Tool)?
+Pregunta 23Respuesta
+
+a.
+Instala automáticamente parches de seguridad en los sistemas operativos locales
+
+b.
+Proporciona conexión a Internet gratuita para los centros de datos corporativos
+
+c.
+Genera código de programación en Java de manera automática
+
+d.
+Permite revisar el estado de las cargas de trabajo, compararlas con las prácticas recomendadas y obtener un plan de acción
+Retroalimentación
+La respuesta correcta es: Permite revisar el estado de las cargas de trabajo, compararlas con las prácticas recomendadas y obtener un plan de acción
+Pregunta 24
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Para evitar puntos únicos de error (Single Points of Failure) en una base de datos, ¿qué arquitectura se recomienda?
+Pregunta 24Respuesta
+
+a.
+Guardar las tablas en un archivo local en la máquina del desarrollador
+
+b.
+Crear un servidor de base de datos secundario (en espera) y mantener la replicación continua de los datos
+
+c.
+Configurar una única instancia sin copias de seguridad
+
+d.
+Desactivar la replicación de datos para ahorrar ancho de banda
+Retroalimentación
+La respuesta correcta es: Crear un servidor de base de datos secundario (en espera) y mantener la replicación continua de los datos
+Pregunta 25
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál es el tamaño máximo de un SOLO objeto cargado en Amazon S3?
+Pregunta 25Respuesta
+
+a.
+160 GB
+
+b.
+100 GB
+
+c.
+5 TB
+
+d.
+Ilimitado por archivo individual
+Retroalimentación
+La respuesta correcta es: 5 TB
+Pregunta 26
+Incorrecta
+Se puntúa 0,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Si un enunciado de política contiene "Action": ["iam:Get*", "iam:List*"] y "Effect": "Allow" **, ¿qué tipo de acceso otorga?
+Pregunta 26Respuesta
+
+a.
+Acceso exclusivo a la consola de facturación de AWS
+
+b.
+Acceso total de administración para crear y eliminar usuarios
+
+c.
+Permisos de solo lectura para consultar o listar recursos de IAM
+
+d.
+Denegación de todas las peticiones hacia IAM
+Retroalimentación
+La respuesta correcta es: Permisos de solo lectura para consultar o listar recursos de IAM
+Pregunta 27
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál es el comportamiento predeterminado de IAM si una solicitud no está explícitamente permitida ni denegada?
+Pregunta 27Respuesta
+
+a.
+Se envía un correo electrónico al usuario raíz para aprobación manual
+
+b.
+Se aplica una denegación implícita (se rechaza la solicitud)
+
+c.
+Se permite el acceso por defecto
+
+d.
+Se crea automáticamente un rol temporario con acceso total
+Retroalimentación
+La respuesta correcta es: Se aplica una denegación implícita (se rechaza la solicitud)
+Pregunta 28
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Según el Modelo de Responsabilidad Compartida de AWS, ¿cuál es una responsabilidad explícita del CLIENTE?
+Pregunta 28Respuesta
+
+a.
+La gestión de identidades, parches del sistema operativo y configuración del firew
+
+b.
+La seguridad física de los centros de datos
+
+c.
+La infraestructura de hardware de los servicios de cómputo y almacenamiento
+
+d.
+El mantenimiento de los cables de red troncal de AWS
+Retroalimentación
+La respuesta correcta es: La gestión de identidades, parches del sistema operativo y configuración del firew
+Pregunta 29
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuántos pilares componen el Marco de AWS Well-Architected?
+Pregunta 29Respuesta
+
+a.
+Siete
+
+b.
+Seis
+
+c.
+Cuatro
+
+d.
+Cinco
+Retroalimentación
+La respuesta correcta es: Seis
+Pregunta 30
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué herramienta de S3 otorga acceso temporal por tiempo limitado a otras personas para descargar o subir un objeto sin requerir credenciales de IAM?
+Pregunta 30Respuesta
+
+a.
+URL preasignadas
+
+b.
+Listas de Control de Acceso (ACL)
+
+c.
+AWS Organizations
+
+d.
+Bloqueo de acceso público
+Retroalimentación
+La respuesta correcta es: URL preasignadas
