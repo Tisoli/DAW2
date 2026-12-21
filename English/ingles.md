@@ -584,18 +584,23 @@ Last weekend, a graphic designer **___ (1) (work) ___** on a new project. While 
 
 *Conversation 1. Complete the sentences.*
 
-- a) Yesterday they found a problem with the **___** on the website.
-- b) The problem appeared every time they **___.**
-- c) The search was slow because **___.**
-- d) They fixed the problem by making a small **___.**
+- a) Yesterday they found a problem with the **Search feature** on the website.
+- b) The problem appeared every time they **used long key woerd.**
+- c) The search was slow because **the code was doing too much work at once.**
+- d) They fixed the problem by making a small **change code.**
 
 *Conversation 2. Answer the questions.*
 
 - a) Where on the website did they find a problem?
+- login page
 - b) What happened when people typed their passwords?
+- the oage showed an error
 - c) What was causing the problem?
+- a mistake in the code
 - d) When did the error happen?
+- every times users left the password field emoty or typed the wrong password
 - e) How did Sophie fix the error?
+- add the role
 
 **2. Work in pairs. Take turns to ask and answer the following questions about technology and solving problems.**
 
